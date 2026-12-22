@@ -1,0 +1,99 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WhatsApp FULL</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#0b141a;color:#e9edef;max-width:430px;margin:auto;min-height:100vh;padding-bottom:70px}.top{padding:12px 16px;display:flex;justify-content:space-between;align-items:center}.top h1{font-size:26px}.search{background:#202c33;border-radius:24px;padding:12px 16px;margin:0 12px;color:#8696a0;display:flex;gap:10px}.search input{background:none;border:none;color:#fff;width:100%;outline:none}.pills{display:flex;gap:8px;padding:12px;overflow:auto;white-space:nowrap}.pill{background:#202c33;padding:7px 14px;border-radius:20px;font-size:14px;cursor:pointer}.pill.active{background:#00a884;color:#000;font-weight:700}.row{display:flex;gap:12px;padding:12px 16px;align-items:center;cursor:pointer}.avatar{width:52px;height:52px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.info{flex:1;min-width:0}.info b{display:flex;justify-content:space-between;font-weight:500}.info b span{font-weight:400;font-size:12px;color:#8696a0}.info p{font-size:14px;color:#8696a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}.badge{background:#00a884;color:#000;font-size:12px;font-weight:700;padding:2px 7px;border-radius:50%}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0b141a;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #222;z-index:50}.nav div{text-align:center;font-size:13px;color:#8696a0;cursor:pointer}.nav .on{color:#fff}.nav span{font-size:22px;display:block}.fab{position:fixed;bottom:80px;right:16px;background:#00a884;width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;z-index:60}.hidden{display:none}h2{padding:14px 16px 4px}input,select{background:#202c33;border:none;padding:12px;border-radius:8px;color:#fff;width:100%;margin:6px 0}button{background:#00a884;border:none;padding:12px;width:100%;border-radius:8px;font-weight:900;margin:6px 0;color:#000;cursor:pointer}.overlay{position:fixed;inset:0;background:#0b141a;max-width:430px;margin:auto;display:none;flex-direction:column;z-index:99}.chatHead{background:#202c33;padding:12px;display:flex;gap:10px;align-items:center}.bubble{background:#005c4b;padding:9px 12px;border-radius:12px;margin:6px 0;max-width:80%;margin-left:auto;font-size:14px}.bubble.other{background:#202c33;margin-left:0;margin-right:auto}.bubble img{width:100%;border-radius:8px}.bubble audio{width:100%}#msgs{flex:1;overflow:auto;padding:12px}.statusCard{width:110px;flex-shrink:0;background:#222;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px;cursor:pointer}.statusCard img{width:100%;height:130px;object-fit:cover}.callBox{background:#111;padding:16px;margin:10px;border-radius:14px;text-align:center}.videoBox{width:100%;height:300px;background:#000;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:50px}.micBtn{background:#222;color:#fff;padding:10px;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+
+<!-- CHATS -->
+<div id="chatsPage">
+<div class="top"><h1>WhatsApp</h1><div style="font-size:22px">📷 &nbsp; ⋮</div></div>
+<div class="search">🔍 <input id="searchInput" placeholder="Ask Meta AI or Search" oninput="doSearch()"></div>
+<div class="pills"><span class="pill active" onclick="filterChats('all',this)">All</span><span class="pill" onclick="filterChats('unread',this)">Unread</span><span class="pill" onclick="filterChats('fav',this)">Favorites</span><span class="pill" onclick="filterChats('group',this)">Groups</span></div>
+<div style="padding:12px"><input id="newName" placeholder="New chat name"><input id="newMsg" placeholder="First message"><button onclick="addChat()">+ Add Chat to Supabase</button><p id="dbStatus" style="font-size:12px;color:#8696a0">Connecting...</p></div>
+<div class="row">📥 &nbsp; Archived</div>
+<div id="chatList"><p style="padding:20px">Loading from Supabase...</p></div>
+</div>
+
+<!-- UPDATES / STATUS -->
+<div id="updatesPage" class="hidden"><div class="top"><h1>Updates</h1><div>🔍 &nbsp; ⋮</div></div>
+<h2>Status - Add with ImgBB Photo</h2>
+<div style="padding:12px"><input id="statusName" placeholder="Your name"><input type="file" accept="image/*" onchange="uploadStatusPhoto(event)"><div id="statusPreview"></div><input id="statusCaption" placeholder="Caption"><button onclick="postStatus()">Post Status to Supabase</button></div>
+<div id="statusRow" style="display:flex;gap:10px;padding:10px;overflow:auto"></div>
+<h2>Channels</h2><div id="channelList"></div></div>
+
+<!-- CALLS -->
+<div id="callsPage" class="hidden"><div class="top"><h1>Calls</h1><div>🔍 &nbsp; ⋮</div></div>
+<div style="display:flex;justify-content:space-around;padding:10px;text-align:center;font-size:12px;color:#8696a0"><div onclick="alert('Voice Call - Demo')">📞<br>Call</div><div>📅<br>Schedule</div><div>⌨️<br>Keypad</div><div>👥<br>Group</div></div>
+<div class="callBox"><h3>Start Call</h3><input id="callName" placeholder="Who you wan call?"><button onclick="startVoiceCall()">📞 Voice Call</button><button onclick="startVideoCall()" style="background:#fff">📹 Video Call</button></div>
+<h2>Recent Calls - Supabase</h2><div id="callList"></div></div>
+
+<!-- SETTINGS -->
+<div id="settingsPage" class="hidden"><div class="top"><h1>Settings</h1></div><div style="padding:16px"><div class="row"><div class="avatar" id="myAvatar">👤</div><div class="info"><b id="myName">Your Name</b><p>Tap to edit</p></div></div><input id="profileName" placeholder="Change your name"><label>Profile Photo - ImgBB</label><input type="file" accept="image/*" onchange="uploadProfilePhoto(event)"><button onclick="saveProfile()">Save Profile to Supabase</button><p style="line-height:2.4;margin-top:12px">⭐ Subscriptions<br>🔗 Linked devices<br>🔑 Account<br>🔒 Privacy - Last seen, Profile photo, About<br>📋 Lists<br>💬 Chats - Theme, Wallpaper, Backup<br>🎨 Appearance<br>🔔 Notifications<br>💾 Storage and data<br>🌐 App language<br>❓ Help and feedback<br>👥 Invite a friend</p></div></div>
+
+<!-- CHAT VIEW -->
+<div id="chatView" class="overlay">
+<div class="chatHead"><span onclick="closeChat()" style="font-size:22px;cursor:pointer">←</span><div class="avatar" id="chatAvatar">👤</div><div style="flex:1"><b id="chatTitle">Chat</b><br><span style="font-size:12px;color:#8696a0">online • last seen recently</span></div><span onclick="startVoiceCall()" style="font-size:20px;cursor:pointer">📞</span>&nbsp;<span onclick="startVideoCall()" style="font-size:20px;cursor:pointer">📹</span></div>
+<div id="msgs"></div>
+<div style="padding:10px;display:flex;gap:6px;align-items:center"><label style="font-size:22px;cursor:pointer">📎<input type="file" accept="image/*" style="display:none" onchange="sendPhoto(event)"></label><input id="msgInput" placeholder="Message" style="flex:1"><button id="micBtn" onclick="toggleVoice()" style="width:50px;background:#222;color:#fff">🎤</button><button onclick="sendMsg()" style="width:70px">Send</button></div>
+<p id="recStatus" style="text-align:center;font-size:12px;color:#ff6b6b"></p>
+</div>
+
+<!-- VIDEO CALL OVERLAY -->
+<div id="videoCall" class="overlay">
+<div class="chatHead"><b id="videoTitle">Video Call</b><span onclick="endCall()" style="margin-left:auto;cursor:pointer">✕ End</span></div>
+<div style="padding:12px"><div class="videoBox" id="videoBox">📹<br><span style="font-size:14px">Your video preview - Allow camera</span></div><video id="localVideo" autoplay muted playsinline style="width:100%;border-radius:14px;display:none"></video>
+<div style="display:flex;justify-content:center;gap:16px;margin-top:16px"><button onclick="toggleMute()" style="width:60px;border-radius:50%">🎤</button><button onclick="toggleCam()" style="width:60px;border-radius:50%">📹</button><button onclick="endCall()" style="width:60px;border-radius:50%;background:#ff3b30;color:#fff">📞</button></div>
+<p style="text-align:center;font-size:12px;margin-top:8px">Video Call - Real camera via browser • Saved to Supabase Calls</p></div>
+</div>
+
+<!-- VOICE CALL OVERLAY -->
+<div id="voiceCall" class="overlay">
+<div style="padding:40px 20px;text-align:center"><div class="avatar" style="width:100px;height:100px;font-size:40px;margin:auto">📞</div><h2 id="voiceTitle">Calling...</h2><p id="voiceTimer">00:00</p><p style="color:#8696a0">Voice Call - Real mic • Speaker on</p>
+<div style="display:flex;justify-content:center;gap:16px;margin-top:30px"><button onclick="toggleMute()" style="width:60px;border-radius:50%">🎤</button><button onclick="toggleSpeaker()" style="width:60px;border-radius:50%">🔊</button><button onclick="endCall()" style="width:60px;border-radius:50%;background:#ff3b30;color:#fff">📞</button></div></div>
+</div>
+
+<div class="fab" onclick="document.getElementById('newName').focus();showPage('chatsPage')">✏️</div>
+<div class="nav"><div onclick="showPage('chatsPage',this)" class="on"><span>💬</span>Chats</div><div onclick="showPage('updatesPage',this)"><span>⭕</span>Updates</div><div onclick="showPage('chatsPage',this)"><span>👥</span>Communities</div><div onclick="showPage('callsPage',this)"><span>📞</span>Calls</div><div onclick="showPage('settingsPage',this)"><span>⚙️</span>Settings</div></div>
+
+<script>
+const SUPABASE_URL="https://xxrmtikwobbfpaxpcehd.supabase.co";
+const SUPABASE_KEY="sb_publishable_L-UMHqbMlWfPvNbYVNaFlg_tys86Tux";
+const IMGBB_KEY="778754c1b3e786c66dbe3ec7bd938c0d";
+async function sb(table,method,body){let r=await fetch(`${SUPABASE_URL}/rest/v1/${table}`,{method:method||"GET",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"},body:body?JSON.stringify(body):undefined});return r.json();}
+let chats=[],currentChat=null,currentFilter='all',statusImgs=[],profileImg='',callTimer=null,callSec=0,localStream=null,muted=false,camOn=true,recorder=null,chunks=[],recording=false;
+
+// IMGBB UPLOAD - PHOTOS
+async function uploadToImgBB(file){let fd=new FormData();fd.append("image",file);let r=await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`,{method:"POST",body:fd});let d=await r.json();return d.data?.url;}
+async function uploadStatusPhoto(e){let url=await uploadToImgBB(e.target.files[0]);statusImgs.push(url);document.getElementById('statusPreview').innerHTML=`<img src="${url}" style="width:100%;border-radius:10px">`;alert('Photo uploaded to ImgBB!');}
+async function uploadProfilePhoto(e){profileImg=await uploadToImgBB(e.target.files[0]);document.getElementById('myAvatar').innerHTML=`<img src="${profileImg}">`;alert('Profile photo uploaded!');}
+async function saveProfile(){let n=document.getElementById('profileName').value||'Your Name';document.getElementById('myName').innerText=n;localStorage.setItem('wa_profile',JSON.stringify({name:n,avatar:profileImg}));alert('Profile saved!');}
+
+// CHATS + SEARCH + FILTER
+async function loadChats(){try{let d=await sb("wa_chats?select=*&order=created_at.desc");if(d&&d.length){chats=d;document.getElementById('dbStatus').innerText='✅ Supabase Connected - '+d.length+' chats LIVE!';}else document.getElementById('dbStatus').innerText='⚠️ Empty - Run INSERT SQL!';}catch(e){document.getElementById('dbStatus').innerText='Error: '+e.message;}renderChats();loadStatus();loadCalls();}
+function renderChats(){let list=chats.filter(c=>{if(currentFilter==='unread')return c.unread>0;return true});let q=(document.getElementById('searchInput')?.value||'').toLowerCase();if(q)list=list.filter(c=>c.name.toLowerCase().includes(q)||(c.msg||'').toLowerCase().includes(q));document.getElementById('chatList').innerHTML=list.map(c=>`<div class="row" onclick="openChat('${c.id}')"><div class="avatar">${c.avatar?`<img src="${c.avatar}">`:(c.emoji||'👤')}</div><div class="info"><b>${c.name}<span>${c.time||''}</span></b><p>✓✓ ${c.msg||''}</p></div>${c.unread?`<span class="badge">${c.unread}</span>`:''}</div>`).join('')||'<p style="padding:20px">No chats found - Add one!</p>';document.getElementById('channelList').innerHTML=chats.map(c=>`<div class="row"><div class="avatar">${c.emoji||'👤'}</div><div class="info"><b>${c.name}</b><p>${c.msg||''}</p></div></div>`).join('');}
+function doSearch(){renderChats();}
+function filterChats(f,el){currentFilter=f;document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));if(el)el.classList.add('active');renderChats();}
+async function addChat(){let n=document.getElementById('newName').value,m=document.getElementById('newMsg').value;if(!n)return alert('Type name');let r=await sb("wa_chats","POST",{name:n,msg:m||'Hi!',time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),emoji:'👤',unread:0});if(r&&r[0]){alert('Saved to Supabase!');loadChats();}else alert('Error');}
+
+// STATUS
+async function loadStatus(){let d=await sb("wa_status?select=*&order=created_at.desc");let html=`<div class="statusCard"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300"><br>+ Add status</div>`;if(d&&d.length)html+=d.map(s=>`<div class="statusCard"><img src="${s.image_url}"><br>${s.name}<br><small>${s.caption||''}</small></div>`).join('');document.getElementById('statusRow').innerHTML=html;}
+async function postStatus(){let n=document.getElementById('statusName').value||'Me',cap=document.getElementById('statusCaption').value;if(!statusImgs.length)return alert('Upload photo first');await sb("wa_status","POST",{name:n,image_url:statusImgs[0],caption:cap});alert('Status posted to Supabase!');loadStatus();}
+
+// CALLS - VOICE + VIDEO
+async function loadCalls(){let d=await sb("wa_calls?select=*&order=created_at.desc");document.getElementById('callList').innerHTML=(d||[]).map(c=>`<div class="row"><div class="avatar">📞</div><div class="info"><b>${c.name}</b><p>${c.type} • ${c.duration||'0:00'} • ${new Date(c.created_at).toLocaleString()}</p></div></div>`).join('')||'<p style="padding:12px">No calls yet</p>';}
+function startTimer(){callSec=0;callTimer=setInterval(()=>{callSec++;let m=Math.floor(callSec/60),s=callSec%60;let t=`${m}:${s<10?'0':''}${s}`;document.getElementById('voiceTimer').innerText=t;},1000);}
+async function startVoiceCall(){let n=document.getElementById('callName')?.value||currentChat?.name||'Friend';document.getElementById('voiceTitle').innerText='Calling '+n+'...';document.getElementById('voiceCall').style.display='flex';startTimer();try{localStream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){alert('Allow mic for voice call');}await sb("wa_calls","POST",{name:n,type:'Voice Call',duration:'0:00'});loadCalls();}
+async function startVideoCall(){let n=currentChat?.name||document.getElementById('callName')?.value||'Friend';document.getElementById('videoTitle').innerText='Video Call - '+n;document.getElementById('videoCall').style.display='flex';startTimer();try{localStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});let v=document.getElementById('localVideo');v.srcObject=localStream;v.style.display='block';document.getElementById('videoBox').style.display='none';}catch(e){alert('Allow camera + mic for video call');}await sb("wa_calls","POST",{name:n,type:'Video Call',duration:'0:00'});loadCalls();}
+function endCall(){clearInterval(callTimer);if(localStream)localStream.getTracks().forEach(t=>t.stop());document.getElementById('videoCall').style.display='none';document.getElementById('voiceCall').style.display='none';document.getElementById('videoBox').style.display='flex';}
+function toggleMute(){muted=!muted;if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted);alert(muted?'Muted':'Unmuted');}
+function toggleCam(){camOn=!camOn;if(localStream)localStream.getVideoTracks().forEach(t=>t.enabled=camOn);}
+function toggleSpeaker(){alert('Speaker toggled');}
+
+// CHAT VIEW + MESSAGES + PHOTOS + VOICE NOTE
+async function openChat(id){currentChat=chats.find(c=>c.id===id);document.getElementById('chatTitle').innerText=currentChat.name;document.getElementById('chatAvatar').innerHTML=currentChat.avatar?`<img src="${currentChat.avatar}">`:(currentChat.emoji||'👤');document.getElementById('chatView').style.display='flex';let msgs=await sb(`wa_messages?chat_name=eq.${encodeURIComponent(currentChat.name)}&select=*&order=created_at.asc`);document.getElementById('msgs').innerHTML=(msgs||[]).map(m=>{if(m.type==='image')return `<div class="bubble ${m.sender==='me'?'':'other'}"><img src="${m.media_url}"><br>${m.text||''}</div>`;if(m.type==='voice')return `<div class="bubble ${m.sender==='me'?'':'other'}">🎤 Voice Note<br><audio controls src="${m.media_url}"></audio></div>`;return `<div class="bubble ${m.sender==='me'?'':'other'}">${m.text}</div>`;}).join('')||`<div class="bubble other">${currentChat.msg||'Hi!'}</div>`;}
+function closeChat(){document.getElementById('chatView').style.display='none';}
+async function sendMsg(){let t=document.getElementById('msgInput').value;if(!t||!currentChat)return;document.getElementById('msgs').innerHTML+=`<div class="bubble">${t}</div>`;document.getElementById('msgInput').value='';await sb("wa_messages","POST",{chat_name:currentChat.name,sender:'me',text:t,type:'text'});await sb(`wa_chats?id=eq.${currentChat.id}`,"PATCH",{msg:t,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});loadChats();}
+async function sendPhoto(e){let url=await uploadToImgBB(e.target.files[0]);document.getElementById('msgs').innerHTML+=`<div class="bubble"><img src="${url}"></div>`;await sb("wa_messages","POST",{chat_name:currentChat.name,sender:'me',text:'📷 Photo',type:'image',media_url:url});alert('Photo sent via ImgBB + Supabase!');}
+async function toggleVoice(){if(!recording){try{let s=await navigator.mediaDevices.getUserMedia({audio:true});recorder=new MediaRecorder(s);chunks=[];recorder.ondataavailable=e=>chunks.push(e.data);recorder.onstop=async()=>{let blob=new Blob(chunks,{type:'audio/webm'});let fd=new FormData();fd.append("image",blob,'voice.webm');let r=await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`,{method:"POST",body:fd});let d=await r.json();let url=d.data?.url||URL.createObjectURL(blob);document.getElementById('msgs').innerHTML+=`<div class="bubble">🎤 Voice Note<br><audio controls src="${url}"></audio></div>`;await sb("wa_messages","POST",{chat_name:currentChat.name,sender:'me',text:'Voice Note',type:'voice',media_url:url});document.getElementById('recStatus').innerText='';};recorder.start();recording=true;document.getElementById('recStatus').innerText='🔴 Recording voice note... Tap mic again to stop';document.getElementById('micBtn').innerText='⏹️';}catch(e){alert('Allow mic for voice note');}}else{recorder.stop();recording=false;document.getElementById('micBtn').innerText='🎤';}}
+function showPage(id,el){['chatsPage','updatesPage','callsPage','settingsPage'].forEach(p=>document.getElementById(p).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('on'));if(el)el.classList.add('on');}
+let prof=JSON.parse(localStorage.getItem('wa_profile')||'null');if(prof){document.getElementById('myName').innerText=prof.name;if(prof.avatar)document.getElementById('myAvatar').innerHTML=`<img src="${prof.avatar}">`;}
+loadChats();
+</script></body></html>
