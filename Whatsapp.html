@@ -96,4 +96,21 @@ async function toggleVoice(){if(!recording){try{let s=await navigator.mediaDevic
 function showPage(id,el){['chatsPage','updatesPage','callsPage','settingsPage'].forEach(p=>document.getElementById(p).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('on'));if(el)el.classList.add('on');}
 let prof=JSON.parse(localStorage.getItem('wa_profile')||'null');if(prof){document.getElementById('myName').innerText=prof.name;if(prof.avatar)document.getElementById('myAvatar').innerHTML=`<img src="${prof.avatar}">`;}
 loadChats();
-</script></body></html>
+// AUTO REFRESH EVERY 5 SECONDS - REAL CHAT!
+setInterval(async ()=>{
+  if(currentChat){
+    let msgs = await sb(`wa_messages?chat_name=eq.${encodeURIComponent(currentChat.name)}&select=*&order=created_at.asc`);
+    let box = document.getElementById('msgs');
+    // only update if new message don come
+    if(msgs && msgs.length !== box.children.length){
+      box.innerHTML = msgs.map(m=>{
+        if(m.type==='image') return `<div class="bubble ${m.sender==='me'?'':'other'}"><img src="${m.media_url}"><br>${m.text||''}</div>`;
+        if(m.type==='voice') return `<div class="bubble ${m.sender==='me'?'':'other'}">🎤 Voice Note<br><audio controls src="${m.media_url}"></audio></div>`;
+        return `<div class="bubble ${m.sender==='me'?'':'other'}">${m.text}</div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+  } else {
+    loadChats();
+  }
+}, 5000);</script></body></html>
